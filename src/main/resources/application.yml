@@ -1,0 +1,26 @@
+server:
+  port: 3002
+
+spring:
+  application:
+    name: GenericWebService
+  datasource:
+    # SQL Server datasource used by GenericProcedureService via JdbcTemplate.
+    url: jdbc:sqlserver://localhost:1433;databaseName=POST_MANAGEMENT;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: P@ssw0rd
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    hikari:
+      # Let app start even when DB is temporarily unreachable.
+      initialization-fail-timeout: 0
+
+app:
+  security:
+    jwt:
+      # Base64-encoded 32-byte key for HS256. Replace in each environment.
+      secret: Z2VuZXJpY3dlYnNlcnZpY2UtamF2YS0yMS1zZWNyZXQta2V5LTEyMw==
+      expiration-ms: 21600000
+
+  auth:
+    demo-user: admin
+    demo-password: password
