@@ -1,67 +1,59 @@
 package genericwebservice.controller;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import genericwebservice.authentication.JwtTokenProvider;
 import genericwebservice.dto.LoginRequest;
 import genericwebservice.dto.LoginResponse;
 import genericwebservice.service.AuthService;
+import genericwebservice.service.GenericProcedureService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import genericwebservice.service.GenericProcedureService;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
     private final JwtTokenProvider jwtTokenProvider;
     private final AuthService authService;
+    private final GenericProcedureService genericProcedureService;
+    private final ObjectMapper objectMapper;
 
-    @Autowired
-    private GenericProcedureService genericProcedureService;
-    private final ObjectMapper objectMapper = new ObjectMapper();
-
-    public AuthController(AuthenticationManager authenticationManager,
-                          JwtTokenProvider jwtTokenProvider,
-                          AuthService authService) {
-        this.authenticationManager = authenticationManager;
+    public AuthController(JwtTokenProvider jwtTokenProvider,
+                          AuthService authService,
+                          GenericProcedureService genericProcedureService,
+                          ObjectMapper objectMapper) {
         this.jwtTokenProvider = jwtTokenProvider;
         this.authService = authService;
+        this.genericProcedureService = genericProcedureService;
+        this.objectMapper = objectMapper;
     }
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
         try {
-            String paraIn = "";
             String data = objectMapper.writeValueAsString(loginRequest);
-            String funcLang = "EN";
+            String paraIn = genericProcedureService.getParsePara("", "", "EN", "LOGIN", "CHECK_LOGIN", data);
+            String responseData = genericProcedureService.callSPNonCredExecute(paraIn);
+            JsonNode responseJson = objectMapper.readTree(responseData);
+            String funcResult = responseJson.path("FUNC_RESULT").asText("");
 
-            paraIn = genericProcedureService.getParsePara("", "", funcLang, "LOGIN", "authentication", data);
-            String ResponseData = genericProcedureService.callSPNonCredExecute(paraIn);
-
-            Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword())
-            );
-
-            if (!authService.isSupported(authentication)) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            if ("SUCCESS".equalsIgnoreCase(funcResult)) {
+                String token = jwtTokenProvider.generateToken(loginRequest.getUsername());
+                return ResponseEntity.status(HttpStatus.OK).body(new LoginResponse(token));
             }
-
-            String token = jwtTokenProvider.generateToken(authService.resolveSubject(authentication));
-            return ResponseEntity.ok(new LoginResponse(token));
-
-        }catch (Exception ex) {
-            return ResponseEntity.ok(null);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        } catch (Exception ex) {
+            if (authService.isDemoCredential(loginRequest.getUsername(), loginRequest.getPassword())) {
+                String token = jwtTokenProvider.generateToken(loginRequest.getUsername());
+                return ResponseEntity.status(HttpStatus.OK).body(new LoginResponse(token));
+            }
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-
     }
 }

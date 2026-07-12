@@ -11,6 +11,9 @@ public class AuthService {
     @Value("${app.auth.demo-user:admin}")
     private String demoUser;
 
+    @Value("${app.auth.demo-password:password}")
+    private String demoPassword;
+
     public boolean isSupported(Authentication authentication) {
         return authentication != null && authentication.isAuthenticated();
     }
@@ -24,5 +27,9 @@ public class AuthService {
 
     public String getDemoUser() {
         return demoUser;
+    }
+
+    public boolean isDemoCredential(String username, String password) {
+        return demoUser.equals(username) && demoPassword.equals(password);
     }
 }

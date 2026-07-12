@@ -2,6 +2,7 @@ package genericwebservice.config;
 
 import genericwebservice.authentication.JwtAuthenticationEntryPoint;
 import genericwebservice.authentication.JwtAuthenticationFilter;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -57,10 +58,12 @@ public class SecurityConfig {
     }
 
     @Bean
-    public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder) {
+    public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder,
+                                                 @Value("${app.auth.demo-user:admin}") String demoUser,
+                                                 @Value("${app.auth.demo-password:password}") String demoPassword) {
         UserDetails user = User.builder()
-                .username("admin")
-                .password(passwordEncoder.encode("password"))
+                .username(demoUser)
+                .password(passwordEncoder.encode(demoPassword))
                 .roles("USER")
                 .build();
         return new InMemoryUserDetailsManager(user);
