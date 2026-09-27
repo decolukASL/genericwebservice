@@ -6,7 +6,7 @@ spring:
     name: GenericWebService
   datasource:
     # SQL Server datasource used by GenericProcedureService via JdbcTemplate.
-    url: jdbc:sqlserver://localhost:1433;databaseName=POST_MANAGEMENT;encrypt=true;trustServerCertificate=true
+    url: jdbc:sqlserver://localhost:1433;databaseName=WAITONGCO;encrypt=true;trustServerCertificate=true
     username: sa
     password: P@ssw0rd
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
