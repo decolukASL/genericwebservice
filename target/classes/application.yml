@@ -1,5 +1,7 @@
 server:
   port: 3002
+  error:
+    include-message: always
 
 spring:
   application:
@@ -24,3 +26,12 @@ app:
   auth:
     demo-user: admin
     demo-password: password
+
+  ssrs:
+    report-server-url: http://desktop-5fo5gbf:8088/ReportServer
+    report-folder: /Report
+    username: asus
+    password: 123waitongG
+    domain: desktop-5fo5gbf
+    connect-timeout-seconds: 10
+    request-timeout-seconds: 120

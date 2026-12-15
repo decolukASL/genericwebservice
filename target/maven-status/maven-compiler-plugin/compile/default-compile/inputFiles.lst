@@ -4,12 +4,15 @@ C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\authentica
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\config\JwtProperties.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\config\SecurityConfig.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\controller\AuthController.java
+C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\controller\FrontendRouteController.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\controller\GenericController.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\controller\HealthController.java
+C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\controller\SSRSReportController.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\dto\GenericRequest.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\dto\GenericResponse.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\dto\LoginRequest.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\dto\LoginResponse.java
+C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\dto\SSRSReportRequest.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\dto\WebSocketChatEvent.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\dto\WebSocketChatRequest.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\entity\EntityMarker.java
@@ -20,6 +23,7 @@ C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\integratio
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\repository\RepositoryMarker.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\service\AuthService.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\service\GenericProcedureService.java
+C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\service\SSRSReportService.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\service\WebSocketChatService.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\ServletInitializer.java
 C:\github\genericwebservice_waitongco\src\main\java\genericwebservice\utils\UtilsMarker.java

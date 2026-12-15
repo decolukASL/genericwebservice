@@ -2,6 +2,7 @@ package genericwebservice.config;
 
 import genericwebservice.authentication.JwtAuthenticationEntryPoint;
 import genericwebservice.authentication.JwtAuthenticationFilter;
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -36,6 +37,8 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
+                        .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/", "/index.html", "/en/**", "/tc/**", "/_next/**", "/*.ico", "/*.png", "/*.jpg", "/*.jpeg", "/*.svg", "/*.webmanifest").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers("/api/sys_web_socket", "/api/sys_web_socket/**").permitAll()
