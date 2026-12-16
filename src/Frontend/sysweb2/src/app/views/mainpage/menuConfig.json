@@ -1,0 +1,62 @@
+[
+  {
+    "mainitem_key": "Payroll",
+    "mainitem_display": "Payroll",
+    "subitem": [
+      {
+        "subitem_key": "view payroll",
+        "subitem_display": "view payroll"
+      }
+    ]
+  },
+  {
+    "mainitem_key": "Payment",
+    "mainitem_display": "Payment",
+    "subitem": [
+      {
+        "subitem_key": "view invoice",
+        "subitem_display": "view invoice"
+      },
+      {
+        "subitem_key": "view payment",
+        "subitem_display": "view payment"
+      },
+      {
+        "subitem_key": "view outstanding",
+        "subitem_display": "view outstanding"
+      },
+      {
+        "subitem_key": "REPORT",
+        "subitem_display": "REPORT"
+      }
+    ]
+  },
+  {
+    "mainitem_key": "Staff",
+    "mainitem_display": "Staff",
+    "subitem": [
+      {
+        "subitem_key": "view Staff List",
+        "subitem_display": "view Staff List"
+      }
+    ]
+  },
+  {
+    "mainitem_key": "Setting",
+    "mainitem_display": "Setting",
+    "subitem": [
+      {
+        "subitem_key": "Language Setting",
+        "subitem_display": "Language Setting"
+      },
+      {
+        "subitem_key": "ListView Setting",
+        "subitem_display": "ListView Setting"
+      },
+      {
+        "subitem_key": "Config Setting",
+        "subitem_display": "Config Setting"
+      }
+    ]
+  }
+]

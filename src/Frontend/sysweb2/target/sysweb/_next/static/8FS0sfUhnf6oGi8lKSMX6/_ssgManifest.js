@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002F[locale]\u002Fviews\u002Floginpage","\u002F[locale]\u002Fviews\u002Fmainpage"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

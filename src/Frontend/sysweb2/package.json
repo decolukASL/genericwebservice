@@ -1,0 +1,31 @@
+{
+  "name": "sysweb",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "set NEXT_PUBLIC_IS_MOCK_API=true&& next dev",
+    "build": "next build",
+    "build_export": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@types/crypto-js": "^4.2.2",
+    "axios": "^1.18.0",
+    "crypto-js": "^4.2.0",
+    "html-react-parser": "^6.1.3",
+    "next": "16.2.6",
+    "next-intl": "^4.13.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "25.9.3",
+    "@types/react": "19.2.17",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4",
+    "typescript": "6.0.3"
+  }
+}
